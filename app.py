@@ -248,7 +248,12 @@ with st.sidebar:
         embedding_mode = "QUALITY"
     else:
         embedding_mode = "FAST"
-    preset_name = st.selectbox("Threshold preset", ["balanced", "conservative", "aggressive"], index=0)
+    preset_name = st.selectbox(
+        "Threshold preset",
+        ["strict", "conservative", "balanced", "aggressive"],
+        index=0,
+        help="Strict = logical clusters, fewer mixed topics. Aggressive = more clusters, more unclustered.",
+    )
     top_k = st.slider("Top-K neighbors", 10, 80, 50)
 
 if demo_mode:

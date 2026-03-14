@@ -9,10 +9,12 @@ from typing import Dict, List, Optional, Tuple
 import numpy as np
 
 # Presets: (edge_threshold, min_member_sim, strong_orphan_threshold, min_cluster_size)
+# Stricter min_member_sim avoids mixing unrelated topics (e.g. economy + sports in one cluster).
 PRESETS = {
-    "conservative": (0.45, 0.35, 0.40, 3),
-    "balanced": (0.35, 0.25, 0.30, 2),
-    "aggressive": (0.25, 0.18, 0.22, 2),
+    "strict": (0.42, 0.40, 0.42, 3),       # Only strong edges; members must match centroid well
+    "conservative": (0.40, 0.36, 0.38, 3),
+    "balanced": (0.36, 0.32, 0.34, 2),     # Raised from 0.25 so 0.25–0.35 sim members are pruned
+    "aggressive": (0.28, 0.24, 0.26, 2),
 }
 
 

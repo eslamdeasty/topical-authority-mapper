@@ -7,6 +7,8 @@ Normalization for title text: general (spaces, punctuation) and Arabic-specific.
 from __future__ import annotations
 
 import re
+from typing import List
+
 import unicodedata
 
 # -----------------------------------------------------------------------------
@@ -107,3 +109,15 @@ def has_arabic_script(text: str) -> bool:
         if "\u0600" <= c <= "\u06FF" or "\u0750" <= c <= "\u077F":
             return True
     return False
+
+
+# Tokenizer for TF-IDF: word-level for Arabic + Latin (split on non-letters)
+_RE_WORD = re.compile(r"[\w\u0600-\u06FF]+", re.UNICODE)
+
+
+def tokenize_for_embedding(text: str) -> List[str]:
+    """Split into words (Arabic + Latin). Used by TfidfVectorizer for better topic discrimination."""
+    if not text:
+        return []
+    tokens = _RE_WORD.findall(text.lower())
+    return [t for t in tokens if len(t) > 1]

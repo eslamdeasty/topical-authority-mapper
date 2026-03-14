@@ -12,6 +12,8 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.decomposition import TruncatedSVD
 from sklearn.preprocessing import Normalizer
 
+from lib.normalize import tokenize_for_embedding
+
 # Default SVD dimension; safe for 10k docs without full NxN
 DEFAULT_SVD_DIMS = 256
 DEFAULT_TFIDF_MAX_FEATURES = 20000
@@ -63,9 +65,11 @@ class TfidfSvdProvider(EmbeddingProvider):
                 max_features=self.max_features,
                 ngram_range=(1, 2),
                 analyzer="word",
+                tokenizer=tokenize_for_embedding,
+                token_pattern=None,  # use tokenizer instead
                 sublinear_tf=True,
                 min_df=1,
-                max_df=1.0,  # avoid terms in every doc for small sets; use float for large
+                max_df=0.95,  # downweight boilerplate (e.g. "news") so topic terms matter more
             )
             X = self._vectorizer.fit_transform(texts)
             n_feat = X.shape[1]
@@ -97,9 +101,11 @@ class TfidfSvdProvider(EmbeddingProvider):
             max_features=self.max_features,
             ngram_range=(1, 2),
             analyzer="word",
+            tokenizer=tokenize_for_embedding,
+            token_pattern=None,
             sublinear_tf=True,
             min_df=1,
-            max_df=1.0,
+            max_df=0.95,
         )
         X = self._vectorizer.fit_transform(texts)
         n_feat = X.shape[1]
