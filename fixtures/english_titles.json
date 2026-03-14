@@ -1,0 +1,11 @@
+[
+  {"url": "https://example.com/blog/python-tips-2024", "title": "10 Python Tips for 2024"},
+  {"url": "https://example.com/blog/python-beginners", "title": "Python for Beginners: Getting Started"},
+  {"url": "https://example.com/blog/python-data-science", "title": "Python in Data Science"},
+  {"url": "https://example.com/blog/javascript-async", "title": "Understanding JavaScript Async/Await"},
+  {"url": "https://example.com/blog/javascript-modules", "title": "JavaScript Modules Explained"},
+  {"url": "https://example.com/blog/react-hooks", "title": "React Hooks Best Practices"},
+  {"url": "https://example.com/blog/react-performance", "title": "React Performance Optimization"},
+  {"url": "https://example.com/blog/ml-basics", "title": "Machine Learning Basics"},
+  {"url": "https://example.com/blog/ml-nlp", "title": "Machine Learning for NLP"}
+]
