@@ -15,6 +15,5 @@ xlsxwriter>=3.1.0
 requests>=2.31.0
 pytest>=7.0.0
 
-# Optional: QUALITY embedding mode (multilingual, ~500MB model)
-# Uncomment for SentenceTransformers; increases deploy size
-# sentence-transformers>=2.2.0
+# QUALITY embedding mode (multilingual, ~500MB model download on first use)
+sentence-transformers>=2.2.0
